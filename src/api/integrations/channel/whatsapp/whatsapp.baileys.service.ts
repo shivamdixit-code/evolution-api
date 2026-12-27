@@ -3436,12 +3436,13 @@ export class BaileysStartupService extends ChannelStartupService {
       interactiveMessage: {
         body: {
           text: (() => {
-            let t = '*' + (data.title || '') + '*';
+            const title = String(data.title || '').trim();
             const description = data.description || data.caption;
+            let text = title ? '*' + title + '*' : '';
             if (description) {
-              t += (t === '**' ? '' : '\n\n') + description;
+              text += (text ? '\n\n' : '') + description;
             }
-            return t;
+            return text;
           })(),
         },
         footer: data?.footer ? { text: data.footer } : undefined,
